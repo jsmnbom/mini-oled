@@ -193,4 +193,10 @@ impl<CI: CommunicationInterface> Sh1106<CI> {
 
         self.communication_interface.write_command(&init_sequence)
     }
+
+    pub fn set_contrast(&mut self, contrast: u8) -> Result<(), MiniOledError> {
+        let command_buffer = &(CommandBuffer::from([Command::Contrast(contrast)]));
+
+        self.communication_interface.write_command(command_buffer)
+    }
 }
